@@ -87,44 +87,31 @@ a { color: inherit; }
 @media (max-width: 520px) { .nav ul, .nav-right { gap: 12px; } .nav ul a { font-size: 13px; } }
 @media (max-width: 520px) { .nav .mark { display: none; } .nav .wrap { justify-content: center; } }
 
-/* ---------- hero ---------- */
-.hero { background: var(--peri); color: var(--peri-ink); overflow: hidden; }
-.hero .wrap { position: relative; display: grid; justify-items: center; padding-block: clamp(40px, 7vw, 88px) clamp(36px, 5vw, 64px); }
+/* ---------- hero: full-bleed marbled piece with the name across the bottom ---------- */
+.hero {
+  position: relative; overflow: hidden; background: #3a0f1c; color: #EEE6D3;
+  height: min(56.25vw, calc(100svh - var(--nav-h) - env(safe-area-inset-top, 0px)));
+  min-height: 460px;
+}
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 46%; filter: saturate(.72); }
+/* soft darkening at the bottom so the name and captions stay readable */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(40 6 18 / .55), rgb(40 6 18 / .15) 38%, transparent 60%); }
 .hero h1 {
-  margin: 0; position: relative; z-index: 2;
-  font: 400 clamp(46px, 8.5vw, 104px)/1 var(--f-display);
-  font-variation-settings: "SOFT" 50, "opsz" 144;
-  letter-spacing: -0.02em;
+  position: absolute; left: 3.5%; right: 3.5%; bottom: max(10.5%, 56px); margin: 0; z-index: 2;
+  font: 500 13.4vw/.82 var(--f-body); letter-spacing: -.035em; white-space: nowrap;
 }
-.hero-photo {
-  position: relative; z-index: 1;
-  width: min(340px, 62vw); aspect-ratio: 5 / 6;
-  margin-top: clamp(-22px, -2vw, -12px);
-  object-fit: cover; object-position: 50% 62%;
-  box-shadow: 0 30px 60px -30px rgb(10 12 60 / .55);
-  animation: rise 1s cubic-bezier(.2,.7,.2,1) both .1s;
+.hero .hero-meta {
+  position: absolute; left: 3.5%; right: 3.5%; bottom: max(4.5%, 22px); z-index: 2; margin: 0;
+  display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap;
+  font: 500 clamp(9px, .95vw, 12px)/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase;
 }
-.hero .portfolio {
-  position: relative; z-index: 2;
-  margin: clamp(-78px, -8.2vw, -38px) 0 0;
-  font: 500 clamp(64px, 16.5vw, 210px)/.9 var(--f-body);
-  letter-spacing: -0.03em;
-  mix-blend-mode: normal;
+.hero .hero-meta a { text-decoration: none; }
+.hero .hero-meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .hero { height: auto; aspect-ratio: 4 / 5; min-height: 0; max-height: calc(100svh - var(--nav-h)); }
+  .hero h1 { font-size: 22vw; white-space: normal; bottom: 92px; }
+  .hero .hero-meta { justify-content: flex-start; font-size: 10px; }
 }
-.hero .tag { margin: 18px 0 0; font: 400 clamp(17px, 2vw, 21px)/1.3 var(--f-display); font-style: italic; opacity: .92; }
-.hero .tag-caps { font-style: normal; letter-spacing: .14em; font-size: clamp(14px, 1.6vw, 18px); }
-.hero .index {
-  margin-top: clamp(28px, 4vw, 44px);
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-  font: 400 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
-}
-.hero .index a {
-  text-decoration: none; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--peri-ink) 45%, transparent);
-  border-radius: 999px; transition: background .2s, color .2s;
-}
-.hero .index a:hover { background: var(--peri-ink); color: var(--peri); }
-@keyframes rise { from { transform: translateY(24px); opacity: .0; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .hero-photo { animation: none; } }
 
 /* ---------- shared type ---------- */
 .eyebrow { font: 500 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 18px; }
@@ -451,17 +438,15 @@ footer a { text-decoration: none; }
 </nav>
 
 <header class="hero" id="home">
-  <div class="wrap">
-    <h1>Jessica Duffy</h1>
-    <img class="hero-photo" src="portrait-annecy.jpg" alt="Jessica smiling on a canal bridge lined with flowers and old houses" width="1200" height="1600">
-    <p class="portfolio">PORTFOLIO</p>
-    <p class="tag tag-caps">FASHION · PRODUCT · OPERATIONS</p>
-    <nav class="index" aria-label="Projects">
-      <a href="#bolso">Bolso Esqueleto</a>
-      <a href="#exposure">By Exposure</a>
-      <a href="#ecos">Ecos del Bosque</a>
-    </nav>
-  </div>
+  <img class="hero-bg" src="hero-marble-2.jpg" alt="" width="888" height="1188" fetchpriority="high">
+  <h1>JESSICA DUFFY</h1>
+  <p class="hero-meta">
+    <span class="tag-caps">FASHION · PRODUCT · OPERATIONS</span>
+    <a href="mailto:jessicaduffy44@gmail.com">jessicaduffy44@gmail.com</a>
+    <a class="hero-link" href="#work">See projects ↓</a>
+    <span>Madrid</span>
+    <span>©2026</span>
+  </p>
 </header>
 
 <main>
@@ -878,7 +863,7 @@ footer a { text-decoration: none; }
     'About': 'Sobre mí',
     'Projects': 'Proyectos',
     'Contact': 'Contacto',
-    'PORTFOLIO': 'PORFOLIO',
+    'See projects ↓': 'Ver proyectos ↓',
     'FASHION · PRODUCT · OPERATIONS': 'MODA · PRODUCTO · OPERACIONES',
     // about
     'A little about me': 'Un poco sobre mí',
@@ -994,7 +979,7 @@ footer a { text-decoration: none; }
     'Copy': 'Copiar',
     'Back to top ↑': 'Volver arriba ↑'
   };
-  const SEL = '.nav ul a, .portfolio, .tag-caps, .eyebrow, .about h2, .about .text > p, .facts dt, .facts dd, .num, .lede, .meta li, ' +
+  const SEL = '.nav ul a, .tag-caps, .hero-link, .eyebrow, .about h2, .about .text > p, .facts dt, .facts dd, .num, .lede, .meta li, ' +
     '.block-head h3, .block-head .cap, figcaption, .fl-note p, .step-title, .how, .pair-stage p:not(.count), .recipe h4, ' +
     '.recipe td, .recipe h5, .recipe .steps-list li, .recipe .note, .toggle button, .contact h2, .contact .k, .copy, footer a';
   const norm = s => s.replace(/\s+/g, ' ').trim();
